@@ -37,6 +37,24 @@ The blocked request’s timestamp and the alarm transition are **59 seconds apar
 | [graphs/traffic-summary.svg](graphs/traffic-summary.svg) | Dashboard snapshot chart (illustrative from recorded values) |
 | [graphs/incident-timeline.svg](graphs/incident-timeline.svg) | Test-to-alarm timing illustration |
 
+## Downloadable repository PDFs
+
+The repository also contains standalone text-based PDFs generated from the reference documents:
+
+- [Implementation report (PDF)](documentation/BonTech_WAF_Implementation_Report.pdf)
+- [AWS Console playbook (PDF)](documentation/BonTech_WAF_Console_Playbook.pdf)
+- [Naming conventions (PDF)](documentation/BonTech_WAF_Naming_Conventions.pdf)
+- [Validation and evidence guide (PDF)](documentation/BonTech_WAF_Validation_Evidence.pdf)
+
+The **separate companion ZIP** contains richer, illustrated PDFs and **nine genuine project screenshots** for the owner to review before sharing publicly. Those original screenshot images are deliberately **not** in the public GitHub repository because their account-level metadata needs a privacy review.
+
+## Reusable example assets
+
+- [Authorized low-volume PowerShell WAF test](scripts/test-waf.ps1) - reconstructed example, not the originally executed one-line command.
+- [Ubuntu Apache user-data example](scripts/bootstrap-example.sh) - optional replay example, **not** claimed to be original historical EC2 bootstrapping code.
+- [Custom URI rule JSON example](configs/waf-rule-example.json) - explanatory template; the `_evidence_status` field must be removed before calling AWS APIs.
+- [Observed traffic counts (CSV)](evidence/observed-dashboard-snapshot.csv) and [correlated incident timestamps (CSV)](evidence/incident-correlation.csv).
+
 ## Verified naming highlights
 
 `BonTech-WAF-Troubleshooting-VPC` | `BonTech-WAF-IGW` | `BonTech-WAF-Public-RT` | `BonTech-WAF-Private-RT` | `BonTech-WAF-NAT-GW` | `BonTech-WAF-ALB-SG` | `BonTech-WAF-EC2-SG` | `BonTech-WAF-EC2-A` / `-B` | `BonTech-WAF-TG` | `BonTech-WAF-ALB` | `BonTech-WAF-WebACL` | `BonTech-Block-API-Status` | `aws-waf-logs-BonTech-WAF-WebACL` | `BonTech-Security-Monitoring-Dashboard` | `BonTech-WAF-BlockedRequests-Alarm` | `BonTechWAFSecurityAlert`.
