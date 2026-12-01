@@ -1,0 +1,108 @@
+%PDF-1.4
+%BonTech portfolio
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [ 5 0 R 7 0 R ] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 2675 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+(BonTech WAF Validation and Evidence) Tj T*
+(BonTech Labs | Portfolio reference | 1 Dec 2026) Tj T*
+(Evidence-supported guide; see repository README for caveats.) Tj T*
+() Tj T*
+() Tj T*
+( VALIDATION AND INCIDENT INVESTIGATION) Tj T*
+() Tj T*
+() Tj T*
+( VERIFIED FINDINGS FROM CAPTURED PROJECT SCREENS) Tj T*
+() Tj T*
+( ID  Control / test  Evidence  Outcome ) Tj T*
+(------------) Tj T*
+( T01  WAF API path rule  Rule editor: URI path /api/status.json, exact string, request) Tj T*
+(matches statement, Block  Configured ) Tj T*
+( T02  Negative HTTP response  PowerShell curl.exe -i response HTTP/1.1 403 Forbidden on) Tj T*
+(2026-12-01 03:24:03 UTC  PASS ) Tj T*
+( T03  Full request logging  WAF Configure Logging success banner; CloudWatch group) Tj T*
+(aws-waf-logs-BonTech-WAF-WebACL; log events present  PASS ) Tj T*
+( T04  Rule-source correlation  WAF sampled request at 22:24:03 GMT-05 from 35.150.248.0 /) Tj T*
+(US, /api/status.json, BLOCK  PASS ) Tj T*
+( T05  Alarm  Datapoint 1.0 at 03:24:00 UTC; alarm OK - ALARM at 03:25:02 UTC  PASS ) Tj T*
+( T06  SNS notification  AWS Notifications email received with matching alarm name /) Tj T*
+(threshold  PASS ) Tj T*
+( T07  Dashboard  Recorded snapshot 83 total, 72 allow, 11 block, 13.3% blocked  PASS,) Tj T*
+(time-range specific ) Tj T*
+( T08  Automatic block/deny and automated remediation  WAF block demonstrated; no) Tj T*
+(independent automated remediation action shown  PREVENTION PASS / REMEDIATION NOT TESTED ) Tj T*
+( T09  Foreign-source sample  45.91.64.10 shown as RU, request /, BLOCK  OBSERVED, intent) Tj T*
+(unknown ) Tj T*
+() Tj T*
+() Tj T*
+( CROSS-CORRELATION) Tj T*
+() Tj T*
+(1. The authorized test made an HTTP request at Tue, 01 Dec 2026 03:24:03 GMT.) Tj T*
+(2. The web ACL-s BonTech-Block-API-Status sample at Mon Nov 30 2026 22:24:03 GMT-05 is the) Tj T*
+(same instant.) Tj T*
+(3. CloudWatch recorded a blocked-request datapoint in minute 03:24 UTC.) Tj T*
+(4. CloudWatch alarm transitioned to ALARM at 03:25:02 UTC. Elapsed time request - alarm =) Tj T*
+(59 seconds.) Tj T*
+(5. AWS Notifications email shows alarm name, state change, period and threshold.) Tj T*
+() Tj T*
+() Tj T*
+( WHAT THE DATA DOES NOT PROVE) Tj T*
+(- A 403 alone does not prove WAF caused it. WAF logs/sample + rule correlation add) Tj T*
+(evidence.) Tj T*
+(- A source in Russia is not evidence of an attack without further investigation.) Tj T*
+(- Sampled requests are not exhaustive traffic logs.) Tj T*
+(- Dashboard values from a rolling interval cannot be compared as if permanent cumulative) Tj T*
+(totals.) Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  1/2) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 776 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+(- SNS email received is not proof that a Lambda remediation routine ran.) Tj T*
+(- This lab used HTTP 80; it is not a TLS deployment.) Tj T*
+() Tj T*
+() Tj T*
+( FOLLOW-UP INCIDENT PLAYBOOK \(OPTIONAL\)) Tj T*
+(Open WAF Web ACL - Sampled requests - select BonTech-Block-API-Status - inspect BLOCK rows.) Tj T*
+(For complete event detail open CloudWatch Logs / Log Analytics, select correct log) Tj T*
+(group/time window, filter action="BLOCK", then correlate httpRequest.clientIp, country,) Tj T*
+(uri, terminatingRuleId, request ID where present, and timestamp. Preserve screenshots.) Tj T*
+(Escalate suspicious patterns only with corroborating context.) Tj T*
+() Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  2/2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000028 00000 n 
+0000000077 00000 n 
+0000000142 00000 n 
+0000000210 00000 n 
+0000002937 00000 n 
+0000003063 00000 n 
+0000003890 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+4016
+%%EOF

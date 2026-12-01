@@ -1,0 +1,237 @@
+%PDF-1.4
+%BonTech portfolio
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 4 /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R ] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 3422 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+(BonTech WAF Implementation Report) Tj T*
+(BonTech Labs | Portfolio reference | 1 Dec 2026) Tj T*
+(Evidence-supported guide; see repository README for caveats.) Tj T*
+() Tj T*
+() Tj T*
+( END-TO-END IMPLEMENTATION: BONTECH AWS WAF SECURITY MONITORING) Tj T*
+() Tj T*
+() Tj T*
+( OBJECTIVE AND SCOPE) Tj T*
+(The project began as an AWS security troubleshooting and protective-monitoring exercise.) Tj T*
+(The practical objective was to build a working application path, enforce a rule on a) Tj T*
+(sensitive API route, observe traffic with AWS WAF and CloudWatch, alert an analyst when a) Tj T*
+(request is blocked, and investigate the event using recorded evidence. The actual captured) Tj T*
+(implementation includes the VPC, subnets and routing, EC2 targets behind an ALB, WAF Web) Tj T*
+(ACL, CloudWatch Logs, metric alarm, SNS email and monitoring dashboard. This implementation) Tj T*
+(is distinct from the separate Amazon Cognito + geolocation WAF + Lambda pre-sign-up lab and) Tj T*
+(from the separate BonTech Project 3.) Tj T*
+() Tj T*
+() Tj T*
+( PHASE 1 - NETWORK FOUNDATION) Tj T*
+(The project was performed in AWS US East \(N. Virginia\), us-east-1. The VPC was named) Tj T*
+(BonTech-WAF-Troubleshooting-VPC with 10.30.0.0/16. Four non-overlapping /24 subnets were) Tj T*
+(planned across two Availability Zones: BonTech-Public-A 10.30.1.0/24, BonTech-Public-B) Tj T*
+(10.30.2.0/24, BonTech-Private-A 10.30.3.0/24, BonTech-Private-B 10.30.4.0/24. The public) Tj T*
+(route table BonTech-WAF-Public-RT provided a default route via BonTech-WAF-IGW; private) Tj T*
+(routing used BonTech-WAF-Private-RT and a NAT gateway BonTech-WAF-NAT-GW for intended) Tj T*
+(private outbound connectivity. Exact subnets/route associations for every EC2 instance are) Tj T*
+(not fully established by the saved source evidence; the playbook marks validation) Tj T*
+(requirements rather than inventing those outcomes.) Tj T*
+() Tj T*
+(Two public subnets accommodate an internet-facing Application Load Balancer across zones,) Tj T*
+(while private subnets provide a place for application instances without direct inbound) Tj T*
+(internet exposure. The Internet Gateway enables public internet routing; NAT offers) Tj T*
+(outbound-only IPv4 connectivity when properly connected and routed. A single NAT gateway) Tj T*
+(can create an Availability Zone dependency and cross-zone data charges; multi-AZ NAT is a) Tj T*
+(production resiliency improvement.) Tj T*
+() Tj T*
+() Tj T*
+( PHASE 2 - INSTANCE AND NETWORK SECURITY) Tj T*
+(The front-end security group was BonTech-WAF-ALB-SG; the back-end security group was) Tj T*
+(BonTech-WAF-EC2-SG. The intended least-privilege relationship is inbound TCP/80 on the ALB) Tj T*
+(for this HTTP lab, and inbound TCP/80 to EC2 only from the ALB security group. The) Tj T*
+(documented EC2 names are BonTech-WAF-EC2-A and BonTech-WAF-EC2-B. These were application) Tj T*
+(servers; they were not individual load balancers. Instance-type, AMI, exact user-data) Tj T*
+(script and resource IDs are not fully recoverable here, so this archive does not pretend to) Tj T*
+(contain the exact bootstrap code executed. For recreation, use a simple authorized HTTP) Tj T*
+(server that responds to /api/status.json and verify it works through the ALB before) Tj T*
+(enabling the blocking rule.) Tj T*
+() Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  1/4) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 3531 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+() Tj T*
+( PHASE 3 - APPLICATION LOAD BALANCER AND TARGET GROUP) Tj T*
+(Target group BonTech-WAF-TG was built to route web requests to the application targets. The) Tj T*
+(ALB was named BonTech-WAF-ALB. The lab used an HTTP listener on port 80. Verify the target) Tj T*
+(group's configured health-check path and that health checks succeed; a path actively) Tj T*
+(blocked by WAF can be difficult to interpret when troubleshooting. The user tested a path) Tj T*
+(/api/status.json; avoid claiming the target-health-check path is verified without) Tj T*
+(consulting target group settings. The actual observed ALB DNS name was) Tj T*
+(bontech-waf-alb-200816767.us-east-1.elb.amazonaws.com \(this is a public testing endpoint,) Tj T*
+(not a secret, but review before reusing\).) Tj T*
+() Tj T*
+() Tj T*
+( PHASE 4 - AWS WAF PREVENTIVE CONTROL) Tj T*
+(A regional web ACL BonTech-WAF-WebACL protected the ALB. The custom rule) Tj T*
+(BonTech-Block-API-Status matched the request URI path when the path exactly matches string) Tj T*
+(/api/status.json, with text transformation None and action Block. A configuration error was) Tj T*
+(discovered when the request-match logic was not set to matches the statement; after) Tj T*
+(correcting it, the browser and PowerShell tests returned HTTP 403. Set a deliberate default) Tj T*
+(action according to the application policy; the observed sample includes allowed requests) Tj T*
+(and blocked requests.) Tj T*
+() Tj T*
+(A test from a US-geolocated IP was blocked because the rule matched the path, not because) Tj T*
+(the country was US. A separate foreign IP also appeared in sampled requests, but the) Tj T*
+(screenshot alone cannot establish its intent.) Tj T*
+() Tj T*
+() Tj T*
+( PHASE 5 - MONITORING AND TELEMETRY) Tj T*
+(WAF request logging was enabled for the web ACL with destination type Amazon CloudWatch) Tj T*
+(Logs and group aws-waf-logs-BonTech-WAF-WebACL; the group used 5-day retention. WAF sampled) Tj T*
+(requests were enabled. The WAFV2 metrics AllowedRequests and BlockedRequests were graphed) Tj T*
+(using the appropriate web ACL dimensions and Sum statistic. A CloudWatch dashboard) Tj T*
+(BonTech-Security-Monitoring-Dashboard was saved with line and number widgets showing) Tj T*
+(allowed vs. blocked activity, incoming requests, blocked requests, allowed requests,) Tj T*
+(percentage and alarm status.) Tj T*
+() Tj T*
+(The original percentage math expression used 100m2/\(m1+m2\) where m1 = AllowedRequests, m2 =) Tj T*
+(BlockedRequests. WAF percentage displays depend on evaluation window and aggregation; for) Tj T*
+(total-over-range counts, use comparable sums over the same time range and periods, and) Tj T*
+(ensure that inputs refer to the same web ACL. A Number widget showing Latest value can) Tj T*
+(differ from an entire-range total; the final screenshots show totals after setting Time) Tj T*
+(range value as appropriate.) Tj T*
+() Tj T*
+() Tj T*
+( PHASE 6 - ALERTING) Tj T*
+(SNS topic BonTechWAFSecurityAlert was configured with an email subscription, which was) Tj T*
+(confirmed. CloudWatch alarm BonTech-WAF-BlockedRequests-Alarm was created on the WAF) Tj T*
+(BlockedRequests metric with threshold = 1 over a 1-minute period \(1 of 1 datapoints\). The) Tj T*
+(alarm actions were enabled and delivered an AWS Notifications email. A second, older alarm) Tj T*
+(BonTech-Rejected-Traffic-Alarm appeared as Insufficient data and is separate from the) Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  2/4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3151 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+(validated WAF alarm.) Tj T*
+() Tj T*
+() Tj T*
+( PHASE 7 - TESTING, OBSERVATION AND ANALYSIS) Tj T*
+(PowerShell 5.1 used curl.exe -i) Tj T*
+("http://bontech-waf-alb-200816767.us-east-1.elb.amazonaws.com/api/status.json". The server) Tj T*
+(returned HTTP/1.1 403 Forbidden with Server: awselb/2.0, recorded at 2026-12-01 03:24:03) Tj T*
+(GMT. The previous attempted command used the literal YOUR-APPLICATION-URL placeholder,) Tj T*
+(resulting in curl error \(6\) and no AWS request; replacing it with the actual ALB hostname) Tj T*
+(fixed the issue.) Tj T*
+() Tj T*
+(The SNS email reported OK - ALARM at 2026-12-01 03:25:02 UTC, because the datapoint at) Tj T*
+(03:24:00 UTC was 1.0 and met the threshold =1. The WAF sampled request list recorded a) Tj T*
+(blocked request on the same endpoint at 2026-11-30 22:24:03 GMT-05:00 \(same instant\). Thus) Tj T*
+(a 59-second observed request-to-alarm interval is supported by the screenshots.) Tj T*
+(Notification delivery time was observed, but end-to-end email latency was not rigorously) Tj T*
+(benchmarked.) Tj T*
+() Tj T*
+(The dashboard later displayed 83 incoming, 72 allowed, 11 blocked and 13.3% blocked,) Tj T*
+(consistent with 11/83100 rounded to one decimal. Those values are a three-hour snapshot and) Tj T*
+(are not a proof of monotonic traffic counters. One more allowed request appeared while the) Tj T*
+(alarm was in ALARM; do not assume the dashboard-s blocked counter must increase with every) Tj T*
+(alarm state change because the chart time ranges, metric periods and publishing/evaluation) Tj T*
+(intervals may differ.) Tj T*
+() Tj T*
+() Tj T*
+( PHASE 8 - INVESTIGATION) Tj T*
+(WAF sampling isolated the custom blocking metric, client IP 35.150.248.0, country US, URI) Tj T*
+(/api/status.json, action BLOCK, with an entry matching the test timestamp. Earlier) Tj T*
+(CloudWatch Logs Insights investigations successfully filtered for action = "BLOCK", counted) Tj T*
+(blocked requests by source IP/country and URI, and grouped overall requests by action. A) Tj T*
+(separate sample showed 45.91.64.10 labeled RU requesting /; no maliciousness determination) Tj T*
+(was made.) Tj T*
+() Tj T*
+() Tj T*
+( OUTCOME AND LIMITATIONS) Tj T*
+(The lab demonstrates access denial, request inspection, WAF logging, CloudWatch metric and) Tj T*
+(dashboard configuration, a threshold alarm, SNS email delivery and event correlation. It) Tj T*
+(does not establish automated remediation or production-grade HTTPS. The exact source) Tj T*
+(exercise and the original bootstrapping code need to be reattached before being claimed as) Tj T*
+(a verbatim reconstruction.) Tj T*
+() Tj T*
+() Tj T*
+( REVIEW QUESTIONS WITH MODEL ANSWERS) Tj T*
+(Why separate ALB and EC2 security groups? To keep public ingress confined to the ALB while) Tj T*
+(allowing EC2 app ports only from the ALB SG.  ) Tj T*
+(Why an Internet Gateway plus NAT? An IGW supplies the public internet path; NAT offers) Tj T*
+(controlled outbound IPv4 for private hosts without inbound sessions initiated from the) Tj T*
+(internet.  ) Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  3/4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 1169 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+(Why CloudWatch as well as WAF? WAF prevents matching requests; CloudWatch detects and) Tj T*
+(presents traffic trends and alarm conditions.  ) Tj T*
+(Why use Sum for request counts? To count observed requests within metric periods rather) Tj T*
+(than average individual periods.  ) Tj T*
+(Why is a 403 not enough to prove the full security system? It shows a denial but not which) Tj T*
+(rule caused it, whether logging succeeded or whether alarms/notifications fired.  ) Tj T*
+(Why investigate sampled requests? They reveal which path/rule/source/action was involved) Tj T*
+(and support distinguishing controlled tests from unexplained traffic.) Tj T*
+() Tj T*
+() Tj T*
+( CLEANUP AND SECURITY) Tj T*
+(Remove the lab when not in use: ALB, NAT gateway, EC2, Elastic IPs, logging, CloudWatch) Tj T*
+(alarms and other chargeable resources. Use least-privilege IAM and never commit) Tj T*
+(credentials. For production, use HTTPS, multi-AZ resilience, minimum-required ingress, log) Tj T*
+(retention review, redaction, alarm tuning and change control.) Tj T*
+() Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  4/4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000028 00000 n 
+0000000077 00000 n 
+0000000155 00000 n 
+0000000223 00000 n 
+0000003697 00000 n 
+0000003823 00000 n 
+0000007406 00000 n 
+0000007532 00000 n 
+0000010735 00000 n 
+0000010861 00000 n 
+0000012083 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+12211
+%%EOF

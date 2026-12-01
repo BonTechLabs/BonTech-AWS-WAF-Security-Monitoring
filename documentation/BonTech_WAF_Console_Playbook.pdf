@@ -1,0 +1,246 @@
+%PDF-1.4
+%BonTech portfolio
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 4 /Kids [ 5 0 R 7 0 R 9 0 R 11 0 R ] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 2982 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+(BonTech WAF Console Playbook) Tj T*
+(BonTech Labs | Portfolio reference | 1 Dec 2026) Tj T*
+(Evidence-supported guide; see repository README for caveats.) Tj T*
+() Tj T*
+() Tj T*
+( BONTECH AWS WAF CONSOLE PLAYBOOK \(CLICK-BY-CLICK\)) Tj T*
+() Tj T*
+(Purpose: Re-create the documented lab. Evidence labels: Original = name/setting observed in) Tj T*
+(records; Replay = console procedure offered for reproducibility, not proof that every) Tj T*
+(historical click was captured. AWS Console labels can change.) Tj T*
+() Tj T*
+() Tj T*
+( 0. PREREQUISITES) Tj T*
+(1. AWS Console - region selector - US East \(N. Virginia\) / us-east-1.) Tj T*
+(2. Confirm IAM permissions for VPC, EC2, ELB, WAFv2, CloudWatch Logs, CloudWatch, and SNS.) Tj T*
+(Set a budget. Lab will incur potential EC2, ALB, NAT, and logs charges.) Tj T*
+() Tj T*
+() Tj T*
+( 1. CREATE VPC \(ORIGINAL NAME/CIDR\)) Tj T*
+(1. Search VPC - Your VPCs - Create VPC.) Tj T*
+(2. Choose VPC only if creating each named resource manually; Name tag:) Tj T*
+(BonTech-WAF-Troubleshooting-VPC; IPv4 CIDR: 10.30.0.0/16; IPv6 optional/none for IPv4) Tj T*
+(replay.) Tj T*
+(3. Click Create VPC; verify State Available. The exact wizard mode originally used is not) Tj T*
+(recovered.) Tj T*
+() Tj T*
+() Tj T*
+( 2. CREATE SUBNETS \(ORIGINAL PLAN\)) Tj T*
+(1. VPC - Subnets - Create subnet; select the VPC.) Tj T*
+(2. Add BonTech-Public-A, AZ A, 10.30.1.0/24; BonTech-Public-B, distinct AZ B, 10.30.2.0/24.) Tj T*
+(3. Add BonTech-Private-A, AZ A, 10.30.3.0/24; BonTech-Private-B, AZ B, 10.30.4.0/24. AWS) Tj T*
+(exact AZ letter can vary by account, so verify distinct physical AZs.) Tj T*
+(4. Click Create subnet. For the two public subnets, use Actions - Edit subnet settings -) Tj T*
+(Enable auto-assign public IPv4 address where needed; this setting is not a substitute for) Tj T*
+(IGW routing.) Tj T*
+() Tj T*
+() Tj T*
+( 3. IGW, ROUTE TABLES, NAT \(ORIGINAL NAMES; ASSOCIATIONS MUST BE CHECKED\)) Tj T*
+(1. VPC - Internet gateways - Create internet gateway - Name BonTech-WAF-IGW - Create -) Tj T*
+(Actions - Attach to VPC.) Tj T*
+(2. VPC - Route tables - Create route table - Name BonTech-WAF-Public-RT - select VPC -) Tj T*
+(Create. Routes - Edit routes - Add route: 0.0.0.0/0 - Internet Gateway above - Save. Subnet) Tj T*
+(associations - Edit - select both public subnets.) Tj T*
+(3. VPC - NAT gateways - Create NAT gateway - Name BonTech-WAF-NAT-GW - place in one public) Tj T*
+(subnet; choose Public connectivity; assign an Elastic IP; click Create. Wait for Available.) Tj T*
+(This is a single-NAT lab and introduces an AZ dependency.) Tj T*
+(4. Route tables - Create route table BonTech-WAF-Private-RT - VPC. Routes - Edit routes -) Tj T*
+(Add route 0.0.0.0/0 - NAT gateway - Save. Subnet associations - select both private) Tj T*
+(subnets. Confirm the actual associations on the AWS account; this guide is a replay) Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  1/4) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 3297 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+(template, not a captured configuration dump.) Tj T*
+() Tj T*
+() Tj T*
+( 4. SECURITY GROUPS \(ORIGINAL NAMES\)) Tj T*
+(1. EC2 - Security Groups - Create security group: BonTech-WAF-ALB-SG in the VPC. Lab) Tj T*
+(ingress HTTP TCP/80 from authorized internet clients \(for general internet-facing ALB this) Tj T*
+(may be 0.0.0.0/0\); egress to application SG / targets per needed protocol. Production:) Tj T*
+(HTTPS 443.) Tj T*
+(2. Create BonTech-WAF-EC2-SG in same VPC. Inbound HTTP TCP/80 with Source =) Tj T*
+(BonTech-WAF-ALB-SG, not open world-wide; for management prefer Session Manager and no SSH) Tj T*
+(exposure.) Tj T*
+(3. Validate both groups belong to the same VPC. Exact original rule sets may have included) Tj T*
+(additional entries and must be audited rather than assumed.) Tj T*
+() Tj T*
+() Tj T*
+( 5. EC2 APPLICATION TARGETS \(ORIGINAL NAMES; BOOTSTRAP NOT RECOVERED\)) Tj T*
+(1. EC2 - Instances - Launch instances. Name BonTech-WAF-EC2-A; choose an approved Linux AMI) Tj T*
+(and instance size; select the correct private subnet/VPC, BonTech-WAF-EC2-SG, IAM role) Tj T*
+(supporting SSM as needed.) Tj T*
+(2. In Advanced details - User data, configure a reproducible HTTP server that serves) Tj T*
+(/api/status.json; the original script is not recovered and must not be presented as) Tj T*
+(verbatim. Ensure the application actually listens on target port 80.) Tj T*
+(3. Repeat for BonTech-WAF-EC2-B in another AZ/private subnet. Verify target security group) Tj T*
+(rules, network connectivity, outbound software installation access \(NAT\), and application) Tj T*
+(response from inside the VPC.) Tj T*
+() Tj T*
+() Tj T*
+( 6. TARGET GROUP AND ALB \(ORIGINAL NAMES\)) Tj T*
+(1. EC2 - Target Groups - Create target group - Target type Instances - name BonTech-WAF-TG) Tj T*
+(- HTTP, port 80 - choose VPC.) Tj T*
+(2. Set an application-valid health check path, verify the target group health-check setting) Tj T*
+(in the actual environment \(earlier project discussion mentioned /api/status.json, but do) Tj T*
+(not rely on that as a verified final health check path\). Register both healthy EC2 targets) Tj T*
+(and create.) Tj T*
+(3. EC2 - Load Balancers - Create load balancer - Application Load Balancer. Name) Tj T*
+(BonTech-WAF-ALB; Internet-facing, IPv4; select two public subnets in separate AZs; choose) Tj T*
+(BonTech-WAF-ALB-SG.) Tj T*
+(4. Listener HTTP:80 - default action Forward to BonTech-WAF-TG - Create. Check target) Tj T*
+(health and response before WAF blocking. Note the observed lab endpoint in commands; it may) Tj T*
+(no longer resolve when lab is deleted.) Tj T*
+() Tj T*
+() Tj T*
+( 7. AWS WAF \(ORIGINAL NAMES/RULE SETTINGS\)) Tj T*
+(1. Search WAF & Shield - Protection packs \(web ACLs\) - Create protection pack \(web ACL\).) Tj T*
+(2. Select regional scope US East \(N. Virginia\); enter BonTech-WAF-WebACL, associate the) Tj T*
+(BonTech-WAF-ALB resource.) Tj T*
+(3. Add custom rule - rule name BonTech-Block-API-Status - inspect URI path; match type) Tj T*
+(Exactly matches string; string /api/status.json; text transformation None; action Block.) Tj T*
+(4. Set If a request = matches the statement, not its inverse. This was the crucial real) Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  2/4) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+8 0 obj
+<< /Length 3440 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+(troubleshooting correction after initial failed blocking.) Tj T*
+(5. Turn on relevant rule metrics and sampled requests, save/confirm web ACL association,) Tj T*
+(test endpoint from browser or PowerShell, and expect 403.) Tj T*
+() Tj T*
+() Tj T*
+( 8. CLOUDWATCH LOG GROUP AND WAF LOGGING \(ORIGINAL\)) Tj T*
+(1. CloudWatch - Logs - Log management - Create log group - name) Tj T*
+(aws-waf-logs-BonTech-WAF-WebACL - retention 5 days - Create.) Tj T*
+(2. WAF - select BonTech-WAF-WebACL - Logging & metrics / Configure logging - Enable logging) Tj T*
+(- destination Amazon CloudWatch Logs - log group above - Save.) Tj T*
+(3. Confirm WAF logging Enabled and sampled requests Enabled. Filters/redaction are) Tj T*
+(policy-specific; do not silently omit sensitive headers in production.) Tj T*
+() Tj T*
+() Tj T*
+( 9. SNS EMAIL NOTIFICATION \(ORIGINAL TOPIC\)) Tj T*
+(1. Search SNS - Topics - Create topic - Standard - name BonTechWAFSecurityAlert.) Tj T*
+(2. Create subscription - protocol Email, endpoint your authorized analyst email - Create.) Tj T*
+(Open confirmation email and click the subscription confirmation link.) Tj T*
+(3. Verify the subscription is Confirmed, never store the address publicly.) Tj T*
+() Tj T*
+() Tj T*
+( 10. CLOUDWATCH ALARM \(ORIGINAL NAME AND TESTED SETTINGS\)) Tj T*
+(1. CloudWatch - Alarms - Create alarm - Select metric - WAFV2 - Region, Rule, WebACL; pick) Tj T*
+(BlockedRequests for WebACL BonTech-WAF-WebACL / rule BonTech-Block-API-Status. Prefer the) Tj T*
+(dimension matching the test scenario.) Tj T*
+(2. Statistic Sum, period 1 minute; threshold Static, Greater/Equal, value 1, 1 of 1) Tj T*
+(datapoints.) Tj T*
+(3. Action In alarm - Send notification to SNS topic BonTechWAFSecurityAlert.) Tj T*
+(4. Name BonTech-WAF-BlockedRequests-Alarm - Create alarm. Alarm actions must be enabled.) Tj T*
+(Missing-data behavior should be reviewed explicitly; historical setting was not captured.) Tj T*
+() Tj T*
+() Tj T*
+( 11. CLOUDWATCH SECURITY DASHBOARD \(ORIGINAL\)) Tj T*
+(1. CloudWatch - Dashboards - Create dashboard - BonTech-Security-Monitoring-Dashboard.) Tj T*
+(2. Add widget - Metrics - Line with AllowedRequests and BlockedRequests, same WebACL; Sum) Tj T*
+(and chosen period; title BonTech WAF - Allowed vs Blocked Traffic.) Tj T*
+(3. Add widget - Metrics - Number; use math expression SUM\(METRICS\(\)\) with appropriately) Tj T*
+(selected WebACL allow/block metrics for incoming requests; title BonTech WAF - Total) Tj T*
+(Incoming Requests. Avoid accidentally selecting a Cognito web ACL metric.) Tj T*
+(4. Add Number widget for BlockedRequests, title BonTech WAF - Total Blocked Requests. Add) Tj T*
+(separate Number for AllowedRequests, title BonTech WAF - Total Allowed Requests.) Tj T*
+(5. Add a math widget titled BonTech WAF - Blocked Request Percentage. For) Tj T*
+(m1=AllowedRequests, m2=BlockedRequests, expression 100m2/\(m1+m2\); display only expression) Tj T*
+(e1. Confirm same WebACL/time window and check zero denominator handling. Use correct Time) Tj T*
+(range value for aggregate snapshots, not only Latest value.) Tj T*
+(6. Add Alarms - Alarm status widget, select BonTech-WAF-BlockedRequests-Alarm, title) Tj T*
+(BonTech WAF - Security Alarm Status.) Tj T*
+(7. Save dashboard explicitly \(Autosave was Off\). After adding or resizing widgets, save) Tj T*
+(again.) Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  3/4) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 8 0 R >>
+endobj
+10 0 obj
+<< /Length 1561 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+() Tj T*
+() Tj T*
+( 12. POWERSHELL TEST AND INVESTIGATION \(EXECUTED\)) Tj T*
+(1. Open Windows PowerShell normally \(administrator privileges not required\).) Tj T*
+(2. Run curl.exe -i "http://bontech-waf-alb-200816767.us-east-1.elb.amazonaws.com/api/status) Tj T*
+(.json".) Tj T*
+(3. Record HTTP/1.1 403 Forbidden. If using literal YOUR-APPLICATION-URL, curl reports Could) Tj T*
+(not resolve host because it was a placeholder.) Tj T*
+(4. In WAF - WebACL - Sampled requests - metric dropdown BonTech-Block-API-Status - look for) Tj T*
+(URI, IP and BLOCK; screenshot showed the matching event at 22:24:03 GMT-05:00.) Tj T*
+(5. CloudWatch - Alarms - alarm above - History; review OK - ALARM and one-minute datapoint.) Tj T*
+(Confirm an SNS email at 03:25:02 UTC.) Tj T*
+(6. CloudWatch - Logs - Log Analytics / Logs Insights - select log group) Tj T*
+(aws-waf-logs-BonTech-WAF-WebACL, set a time range including the test, and run the read-only) Tj T*
+(query from commands/POWERSHELL.md.) Tj T*
+(7. Verify dashboards may show rolling-window differences; do not interpret a single) Tj T*
+(latest-period value as the three-hour total.) Tj T*
+() Tj T*
+() Tj T*
+( 13. DECOMMISSION) Tj T*
+(1. Preserve sanitized evidence, terminate unnecessary instances, ALB, NAT/EIP, and logging) Tj T*
+(resources after use.) Tj T*
+(2. Check AWS Billing and Cost Explorer; delete only resources created for this lab, never) Tj T*
+(shared production dependencies.) Tj T*
+() Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  4/4) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 10 0 R >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000028 00000 n 
+0000000077 00000 n 
+0000000155 00000 n 
+0000000223 00000 n 
+0000003257 00000 n 
+0000003383 00000 n 
+0000006732 00000 n 
+0000006858 00000 n 
+0000010350 00000 n 
+0000010476 00000 n 
+0000012090 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R >>
+startxref
+12218
+%%EOF

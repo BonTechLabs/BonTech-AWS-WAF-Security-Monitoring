@@ -1,0 +1,116 @@
+%PDF-1.4
+%BonTech portfolio
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 2 /Kids [ 5 0 R 7 0 R ] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 2993 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+(BonTech WAF Naming Conventions) Tj T*
+(BonTech Labs | Portfolio reference | 1 Dec 2026) Tj T*
+(Evidence-supported guide; see repository README for caveats.) Tj T*
+() Tj T*
+() Tj T*
+( EXACT NAMING CONVENTION REGISTER) Tj T*
+() Tj T*
+() Tj T*
+( PRINCIPLE) Tj T*
+(Use BonTech-WAF-<Function[-AZ] for WAF project AWS resources. The exact names below were) Tj T*
+(recovered from this project's conversations and screenshots. Where an actual AWS name was) Tj T*
+(not preserved, the value is unverified and must not be confused with a newly invented) Tj T*
+(original.) Tj T*
+() Tj T*
+( Section  Recorded name  Settings / purpose  Confidence ) Tj T*
+(------------) Tj T*
+( AWS Region  us-east-1  N. Virginia  Verified ) Tj T*
+( VPC  BonTech-WAF-Troubleshooting-VPC  10.30.0.0/16  Recovered ) Tj T*
+( Public subnet A  BonTech-Public-A  10.30.1.0/24  Recovered ) Tj T*
+( Public subnet B  BonTech-Public-B  10.30.2.0/24  Recovered ) Tj T*
+( Private subnet A  BonTech-Private-A  10.30.3.0/24  Recovered ) Tj T*
+( Private subnet B  BonTech-Private-B  10.30.4.0/24  Recovered ) Tj T*
+( Internet gateway  BonTech-WAF-IGW  Public subnet internet routing  Recovered ) Tj T*
+( Public route table  BonTech-WAF-Public-RT  0.0.0.0/0 - IGW \(replay intent\)  Recovered ) Tj T*
+( Private route table  BonTech-WAF-Private-RT  Default private egress via NAT \(replay) Tj T*
+(intent\)  Recovered ) Tj T*
+( NAT gateway  BonTech-WAF-NAT-GW  Private outbound traffic  Recovered ) Tj T*
+( ALB security group  BonTech-WAF-ALB-SG  Front-end inbound HTTP lab traffic  Recovered ) Tj T*
+( EC2 security group  BonTech-WAF-EC2-SG  App traffic from ALB SG  Recovered ) Tj T*
+( EC2 A  BonTech-WAF-EC2-A  Application instance  Recovered ) Tj T*
+( EC2 B  BonTech-WAF-EC2-B  Application instance  Recovered ) Tj T*
+( Target group  BonTech-WAF-TG  ALB target routing  Recovered ) Tj T*
+( Application Load Balancer  BonTech-WAF-ALB  Public front end  Verified ) Tj T*
+( Web ACL  BonTech-WAF-WebACL  Regional WAF associated with ALB  Verified ) Tj T*
+( WAF rule  BonTech-Block-API-Status  Exact URI /api/status.json - BLOCK  Verified ) Tj T*
+( WAF logs  aws-waf-logs-BonTech-WAF-WebACL  CloudWatch Log Group, 5-day retention  Verified) Tj T*
+() Tj T*
+( CloudWatch alarm  BonTech-WAF-BlockedRequests-Alarm  BlockedRequests =1 / 1 minute ) Tj T*
+(Verified ) Tj T*
+( CloudWatch dashboard  BonTech-Security-Monitoring-Dashboard  Monitoring widgets  Verified ) Tj T*
+( SNS topic  BonTechWAFSecurityAlert  Security notifications  Recovered ) Tj T*
+( Legacy separate alarm  BonTech-Rejected-Traffic-Alarm  Earlier alarm: Insufficient data ) Tj T*
+(Verified present; unrelated test ) Tj T*
+( ALB observed DNS  bontech-waf-alb-200816767.us-east-1.elb.amazonaws.com  Test endpoint,) Tj T*
+(may be temporary  Verified test ) Tj T*
+() Tj T*
+() Tj T*
+( METRIC WIDGET TITLES \(OBSERVED\)) Tj T*
+(- BonTech WAF - Allowed vs Blocked Traffic) Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  1/2) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 1096 >>
+stream
+BT /F1 9 Tf 45 749 Td 13 TL
+(- BonTech WAF - Total Incoming Requests) Tj T*
+(- BonTech WAF - Total Blocked Requests) Tj T*
+(- BonTech WAF - Total Allowed Requests) Tj T*
+(- BonTech WAF - Blocked Request Percentage) Tj T*
+(- BonTech WAF - Security Alarm Status) Tj T*
+() Tj T*
+() Tj T*
+( IMPORTANT EXCLUSIONS) Tj T*
+(Do not replace a missing name with a resource from BonTech Project 3 \(BonTech-Project3-VPC,) Tj T*
+(BonTech-App-TG, BonTech-Project3-ALB\) or the separate Cognito WAF lab \(BonTech-Cognito-WAF,) Tj T*
+(BonTech-Block-France\). These are different projects.) Tj T*
+() Tj T*
+() Tj T*
+( DETAILS NOT YET EVIDENCED VERBATIM) Tj T*
+(Exact subnet IDs, all resource IDs, actual EC2 AMI/instance types, exact) Tj T*
+(cloud-init/user-data, precise EC2 placement and health-check configuration, original WAF) Tj T*
+(Web ACL default action, metric missing-data behavior, exact SNS email address and original) Tj T*
+(test question. Check AWS screenshots/configuration before asserting these details.) Tj T*
+() Tj T*
+ET
+BT /F1 8 Tf 45 31 Td (BonTech Labs - documented AWS WAF lab  |  2/2) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000028 00000 n 
+0000000077 00000 n 
+0000000142 00000 n 
+0000000210 00000 n 
+0000003255 00000 n 
+0000003381 00000 n 
+0000004529 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+4655
+%%EOF
