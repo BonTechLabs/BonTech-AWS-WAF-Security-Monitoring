@@ -1,0 +1,2 @@
+date_context,scope,total_requests,allowed_requests,blocked_requests,blocked_percentage,source_type
+2026-12-01,selected_cloudwatch_dashboard_time_range,83,72,11,13.3,observed_screenshot
