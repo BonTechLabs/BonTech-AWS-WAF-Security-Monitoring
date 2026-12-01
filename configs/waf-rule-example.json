@@ -1,0 +1,19 @@
+{
+  "_evidence_status": "Illustrative reconstruction, not the exact exported AWS WAF JSON. Remove all _ fields before using with an AWS API.",
+  "Name": "BonTech-Block-API-Status",
+  "Priority": 0,
+  "Statement": {
+    "ByteMatchStatement": {
+      "SearchString": "/api/status.json",
+      "FieldToMatch": {"UriPath": {}},
+      "TextTransformations": [{"Priority": 0, "Type": "NONE"}],
+      "PositionalConstraint": "EXACTLY"
+    }
+  },
+  "Action": {"Block": {}},
+  "VisibilityConfig": {
+    "SampledRequestsEnabled": true,
+    "CloudWatchMetricsEnabled": true,
+    "MetricName": "BonTech-Block-API-Status"
+  }
+}
